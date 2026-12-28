@@ -10,7 +10,7 @@ Connect [EZ Meals](https://ezmealsplan.com) to Claude, ChatGPT, Gemini, Cursor, 
 
 Generic AI meal planners forget everything between chats. EZ Meals gives your assistant persistent, structured access to your household's **Kitchen Playbook**, cookbook, weekly meal plan, and shopping lists:
 
-- **Kitchen Playbook (Persistent Memory):** Save your family's pinned brands (e.g., *Old El Paso taco seasoning*, *Kerrygold butter*), preferred stores (e.g., *Walmart* vs. *Giant Eagle*), value strategy (`cheapest_available`, `on_sale_first`, `brand_loyal`), pack size preferences, organic rules, allergen exclusions, and weeknight/weekend cook-time budgets.
+- **Kitchen Playbook (Persistent Memory):** Save your family's pinned brands (e.g., *Old El Paso taco seasoning*, *Kerrygold butter*), preferred stores (e.g., *Walmart* vs. *Kroger*), value strategy (`cheapest_available`, `on_sale_first`, `brand_loyal`), pack size preferences, organic rules, allergen exclusions, and weeknight/weekend cook-time budgets.
 - **Real-Life Meal Planning:** Track eating-out and away nights (`eating_out`), link leftover nights directly to the batch-friendly meal you cooked earlier in the week (`leftovers`), handle quick-assemble or flexible nights, override headcount per day (`servings_override`), and plan across multiple household audiences (e.g., **Main**, **Kids**, **Toddler**).
 - **Accurate Grocery Lists & Retailer Handoff:** Compute net groceries (`calculate_grocery_delta`)—automatically counting `eating_out`, `leftovers`, and `flexible` nights as zero new groceries—and annotate every item with your Kitchen Playbook brand, store, and SKU hints for seamless handoff to grocery delivery or retailer MCPs.
 
@@ -116,10 +116,10 @@ Copy and paste any of these right after connecting:
    > *"Save this recipe to EZ Meals: Sheet Pan Lemon Garlic Chicken — 2 lbs chicken thighs, 1 lb baby potatoes, 1 lb green beans, 3 tbsp olive oil, 4 cloves minced garlic, juice of 1 lemon, salt & pepper. Toss and roast at 425°F for 35 minutes. Serves 4, makes great leftovers."*
 
 3. **Generate a Kitchen Playbook-resolved grocery list (with multi-store split):**
-   > *"Calculate our grocery delta for this week—skip olive oil and garlic since we have them in the pantry—then generate a shopping list and tag produce and milk for Giant Eagle and pantry staples for Walmart."*
+   > *"Calculate our grocery delta for this week—skip olive oil and garlic since we have them in the pantry—then generate a shopping list and tag produce and milk for Kroger and pantry staples for Walmart."*
 
 4. **Update your persistent Kitchen Playbook:**
-   > *"We always buy Kerrygold salted butter and get our milk at Giant Eagle. Save those to my Kitchen Playbook and update our weeknight cook-time budget to 35 minutes."*
+   > *"We always buy Kerrygold salted butter and get our milk at Kroger. Save those to my Kitchen Playbook and update our weeknight cook-time budget to 35 minutes."*
 
 ---
 
@@ -162,7 +162,7 @@ All tools and resources are scoped strictly to the authenticated user's active h
 | :--- | :--- | :--- |
 | `calculate_grocery_delta` | Compute net groceries needed for a weekly meal plan, honoring `eating_out`/`leftovers`/`flexible` slots (0 new groceries), `servings_override` scaling, pantry exclusions, and Kitchen Playbook annotations. | `plan_id`, `exclude_pantry_items` |
 | `list_shopping_lists` | List active saved shopping lists for the household (ID, name, status, timestamps). | `limit` |
-| `get_shopping_list` | Retrieve items on the latest active or specified shopping list with optional store filtering (`Walmart`, `Giant Eagle`, `unassigned`), purchased filter, and Kitchen Playbook guidance. | `list_id`, `store`, `include_purchased` |
+| `get_shopping_list` | Retrieve items on the latest active or specified shopping list with optional store filtering (`Walmart`, `Kroger`, `unassigned`), purchased filter, and Kitchen Playbook guidance. | `list_id`, `store`, `include_purchased` |
 | `generate_shopping_list` | Generate a new shopping list from a meal plan using AI ingredient aggregation and Kitchen Playbook `preferred_store` tags. | `plan_id`, `name` |
 | `add_shopping_list_item` | Atomically append a single item or a batch `items` array to an active shopping list, auto-applying Playbook `preferred_store` when `store` is omitted. | `item_description`, `quantity`, `category`, `store`, `items`, `list_id` |
 | `update_shopping_list_items` | Batch update existing shopping list items (matched by `item_id` or `item_description`) to split stores, override a store for one trip, check off `is_purchased`, or edit quantity/category/description. | `updates` *(required)*, `list_id` |
@@ -202,7 +202,7 @@ All tools and resources are scoped strictly to the authenticated user's active h
 - **Privacy Policy:** [https://ezmealsplan.com/privacy](https://ezmealsplan.com/privacy)
 - **Terms of Service:** [https://ezmealsplan.com/terms](https://ezmealsplan.com/terms)
 - **Security:** See [SECURITY.md](./SECURITY.md)
-- **Support & Inquiries:** [admin@ezmealsplan.com](mailto:admin@ezmealsplan.com)
+- **Support & Inquiries:** [support@ezmealsplan.com](mailto:support@ezmealsplan.com)
 
 ---
 
