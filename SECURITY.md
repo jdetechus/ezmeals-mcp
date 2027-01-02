@@ -12,7 +12,8 @@
 
 - **Strict Per-Household Scoping:** Every tool call and resource read resolves the authenticated user's active household on the server and enforces household ownership checks across recipes, meal plans, Kitchen Playbook settings, and shopping lists.
 - **Consent-Based Preference Updates:** Server instructions direct connected assistants to ask for explicit user confirmation before saving recurring brand or store preferences to your Kitchen Playbook.
-- **No Destructive Account Actions via MCP:** The MCP server intentionally does not expose tools to delete user accounts, delete households, remove household members, or modify billing. Those actions can only be performed directly inside the authenticated EZ Meals web or mobile app.
+- **No Permanent Recipe or Account Deletions via MCP:** The MCP server intentionally does not expose tools to delete recipes, delete user accounts, delete households, remove household members, or modify billing. Those permanent actions can only be performed directly inside the authenticated EZ Meals web or mobile app.
+- **Public URL Validation:** The `import_recipe_from_url` tool strictly validates `http`/`https` schemes and blocks local, loopback, link-local, and private network addresses.
 - **Encrypted Transport:** All traffic between MCP clients, the authorization server, and `mcp.ezmealsplan.com` is encrypted in transit over HTTPS/TLS.
 
 ## Reporting a Vulnerability

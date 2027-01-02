@@ -3,7 +3,7 @@
   "name": "io.github.jdetechus/ezmeals-mcp",
   "title": "EZ Meals",
   "description": "Persistent kitchen memory, recipe management, meal planning, and grocery lists for households.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://ezmealsplan.com",
   "repository": {
     "url": "https://github.com/jdetechus/ezmeals-mcp",
